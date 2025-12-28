@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduHelper - Educational AI Chatbot</title>
+    <meta name="description" content="Learn about Solar System, Fractions, and Water Cycle with EduHelper AI">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0c0a1d 0%, #1a1333 50%, #0c1929 100%);
+        }
+
+        .gradient-btn {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+
+        .gradient-btn:hover {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        }
+
+        .message-user {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+
+        .message-bot {
+            background: rgba(39, 39, 42, 0.5);
+            border: 1px solid rgba(63, 63, 70, 0.5);
+        }
+
+        .topic-btn {
+            transition: all 0.3s ease;
+        }
+
+        .topic-btn:hover {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="gradient-bg min-h-screen flex flex-col text-white">
+
+    <!-- Header -->
+    <header class="border-b border-zinc-800/50 bg-zinc-900/50 backdrop-blur-xl sticky top-0 z-10">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex items-center gap-3">
+            <div
+                class="w-12 h-12 rounded-2xl gradient-btn flex items-center justify-center shadow-lg shadow-indigo-500/25">
+                <i data-lucide="book-open" class="w-6 h-6 text-white"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold text-white flex items-center gap-2">
+                    EduHelper
+                    <i data-lucide="sparkles" class="w-5 h-5 text-yellow-400"></i>
+                </h1>
+                <p class="text-sm text-zinc-400">Your AI Learning Assistant</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Chat Messages -->
+    <main id="chat-container" class="flex-1 overflow-auto">
+        <div id="messages" class="max-w-4xl mx-auto px-4 py-6">
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="text-center py-16">
+                <div
+                    class="w-24 h-24 rounded-3xl gradient-btn flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-indigo-500/30">
+                    <i data-lucide="bot" class="w-12 h-12 text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-white mb-3">
+                    Hello, Student! 👋
+                </h2>
+                <p class="text-zinc-400 text-lg mb-8 max-w-md mx-auto">
+                    I'm EduHelper, your friendly learning assistant. I can help you understand:
+                </p>
+
+                <!-- Topic Pills -->
+                <div class="flex flex-wrap justify-center gap-3 mb-8">
+                    <button onclick="sendMessage('Tell me about the solar system')"
+                        class="topic-btn px-5 py-3 rounded-full bg-zinc-800/50 border border-zinc-700/50 text-zinc-300 text-base font-medium">
+                        🌍 Solar System
+                    </button>
+                    <button onclick="sendMessage('How do I add fractions?')"
+                        class="topic-btn px-5 py-3 rounded-full bg-zinc-800/50 border border-zinc-700/50 text-zinc-300 text-base font-medium">
+                        ➗ Fractions
+                    </button>
+                    <button onclick="sendMessage('Explain the water cycle')"
+                        class="topic-btn px-5 py-3 rounded-full bg-zinc-800/50 border border-zinc-700/50 text-zinc-300 text-base font-medium">
+                        💧 Water Cycle
+                    </button>
+                </div>
+
+                <p class="text-zinc-500 text-sm">
+                    Click a topic above or type your question below!
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Input Area -->
+    <footer class="border-t border-zinc-800/50 bg-zinc-900/50 backdrop-blur-xl sticky bottom-0">
+        <div class="max-w-4xl mx-auto px-4 py-4">
+            <form id="chat-form" class="flex gap-3">
+                <input type="text" id="message-input" placeholder="Ask about Solar System, Fractions, or Water Cycle..."
+                    class="flex-1 h-12 rounded-xl border border-zinc-700 bg-zinc-900/50 px-4 py-2 text-base text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200">
+                <button type="submit" id="send-btn"
+                    class="w-12 h-12 rounded-xl gradient-btn flex items-center justify-center shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all duration-200">
+                    <i data-lucide="send" class="w-5 h-5 text-white"></i>
+                </button>
+            </form>
+            <p class="text-center text-zinc-600 text-xs mt-3">
+                Powered by LarAgent + Groq AI • Responses limited to 60 words
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Generate session ID
+        const sessionId = 'session_' + Math.random().toString(36).substring(2, 15);
+        let messages = [];
+        let isLoading = false;
+
+        // DOM elements
+        const messagesContainer = document.getElementById('messages');
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const chatForm = document.getElementById('chat-form');
+        const messageInput = document.getElementById('message-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        // Render messages
+        function renderMessages() {
+            if (messages.length === 0) {
+                welcomeScreen.style.display = 'block';
+                return;
+            }
+
+            welcomeScreen.style.display = 'none';
+
+            let html = '<div class="space-y-6">';
+
+            messages.forEach((msg, i) => {
+                if (msg.role === 'user') {
+                    html += `
+                        <div class="flex gap-4 justify-end">
+                            <div class="max-w-[75%] px-5 py-4 rounded-2xl rounded-br-md message-user text-white shadow-lg shadow-indigo-500/25">
+                                <p class="text-base leading-relaxed">${escapeHtml(msg.content)}</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-zinc-700 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="user" class="w-5 h-5 text-zinc-300"></i>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="flex gap-4 justify-start">
+                            <div class="w-10 h-10 rounded-xl gradient-btn flex items-center justify-center flex-shrink-0 shadow-lg shadow-indigo-500/25">
+                                <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div class="max-w-[75%] px-5 py-4 rounded-2xl rounded-bl-md message-bot text-zinc-100">
+                                <p class="text-base leading-relaxed">${escapeHtml(msg.content)}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            // Loading indicator
+            if (isLoading) {
+                html += `
+                    <div class="flex gap-4 justify-start">
+                        <div class="w-10 h-10 rounded-xl gradient-btn flex items-center justify-center flex-shrink-0 shadow-lg shadow-indigo-500/25">
+                            <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div class="message-bot rounded-2xl rounded-bl-md px-5 py-4">
+                            <div class="flex items-center gap-2 text-zinc-400">
+                                <div class="w-4 h-4 border-2 border-zinc-400 border-t-transparent rounded-full animate-spin"></div>
+                                <span>Thinking...</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            html += '</div>';
+            messagesContainer.innerHTML = html;
+
+            // Re-initialize icons for new content
+            lucide.createIcons();
+
+            // Scroll to bottom
+            document.getElementById('chat-container').scrollTop = document.getElementById('chat-container').scrollHeight;
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Send message
+        async function sendMessage(text) {
+            if (!text.trim() || isLoading) return;
+
+            // Add user message
+            messages.push({ role: 'user', content: text });
+            messageInput.value = '';
+            isLoading = true;
+            renderMessages();
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: text,
+                        session_id: sessionId,
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    messages.push({ role: 'assistant', content: data.response });
+                } else {
+                    messages.push({
+                        role: 'assistant',
+                        content: data.error || 'Sorry, something went wrong. Please try again!'
+                    });
+                }
+            } catch (error) {
+                console.error('Chat error:', error);
+                messages.push({
+                    role: 'assistant',
+                    content: 'Oops! Could not connect to the server. Please check if the API is running.'
+                });
+            } finally {
+                isLoading = false;
+                renderMessages();
+            }
+        }
+
+        // Form submit
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            sendMessage(messageInput.value);
+        });
+    </script>
+</body>
+
+</html>
